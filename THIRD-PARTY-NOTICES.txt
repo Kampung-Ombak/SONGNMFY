@@ -1,0 +1,13 @@
+SONGNMFY — THIRD-PARTY NOTICES
+
+LAMEJS 1.2.1
+- Digunakan hanya saat pengguna mengubah Speed, Pitch, atau Tempo di editor Cover.
+- Dimuat secara terpisah di dalam Web Worker dari CDN (dengan fallback): cdnjs, jsDelivr, lalu unpkg.
+- Paket: lamejs 1.2.1
+- Penulis/pemelihara paket: Alex Zhukov dan kontributor LAMEJS.
+- Lisensi paket: GNU Lesser General Public License, version 3.0 (LGPL-3.0).
+- Kode pihak ketiga tidak digabungkan ke dalam bundle JavaScript SONGNMFY; file pustaka dimuat pada saat diperlukan dari CDN di atas.
+- Teks lisensi resmi: https://www.gnu.org/licenses/lgpl-3.0.html
+- Sumber paket: https://www.npmjs.com/package/lamejs
+
+Catatan: LAMEJS merupakan perangkat lunak pihak ketiga. Pastikan distribusi atau modifikasi lebih lanjut mematuhi lisensi LGPL-3.0.

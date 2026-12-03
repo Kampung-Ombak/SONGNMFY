@@ -1,0 +1,14 @@
+SONGNMFY — PETUNJUK MENJALANKAN
+
+LOKAL DI WINDOWS
+1. Ekstrak ZIP ini ke folder biasa.
+2. Buka folder SONGNMFY.
+3. Klik dua kali START-SONGNMFY.bat.
+4. Browser membuka http://127.0.0.1:8000/songnmfy/.
+5. Biarkan jendela PowerShell tetap terbuka selama aplikasi dipakai.
+6. Untuk menghentikan server, tekan Ctrl+C pada jendela PowerShell.
+
+Tidak perlu memasang Python. Jangan membuka songnmfy/index.html dengan klik dua kali.
+
+ONLINE DI GITHUB
+Ikuti bagian “Mengunggah ke GitHub Pages” pada README.txt. Unggah isi folder SONGNMFY ke root repository, lalu atur Pages menggunakan GitHub Actions.

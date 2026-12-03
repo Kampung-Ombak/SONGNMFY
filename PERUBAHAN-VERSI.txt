@@ -1,0 +1,81 @@
+VERSI 9 — MENU COVER SUNOAPI.ORG
+Tanggal: 3 Desember 2026
+
+Perubahan:
+- Menu Upload Cover sekarang tersedia pada jalur Kie.ai dan SunoAPI.org.
+- Alur Cover tetap memakai editor audio, pratinjau otomatis, dan hasil edit terakhir yang disimpan ke Library.
+- Jalur SunoAPI.org menggunakan endpoint Upload And Cover Audio: POST /api/v1/generate/upload-cover.
+- Penanganan upload file sementara SunoAPI.org ditambahkan melalui /api/file-base64-upload, dengan proxy lokal untuk aplikasi desktop dan fallback endpoint upload langsung.
+- Jalur Apiframe tetap tidak menampilkan menu Upload Cover.
+- Menu lain, pengaturan audio, dan fungsi non-Cover tidak diubah.
+
+Catatan kompatibilitas:
+- Endpoint upload-cover dan parameter yang dikirim mengikuti dokumentasi SunoAPI.org.
+- File unggahan sementara SunoAPI.org dikelola oleh penyedia dan dokumentasi upload menyatakan masa retensi sementara.
+- Uji end-to-end memerlukan API Key SunoAPI.org aktif dan belum dapat dilakukan dari lingkungan ini.
+
+------------------------------------------------------------
+
+SONGNMFY — CATATAN PERUBAHAN
+
+1. Fitur/menu “Buat Lirik” yang berdiri sendiri dihapus dari sidebar dan halaman Beranda. Tautan eksternal /kampunglirik/ serta keterangan promosi yang terkait juga dihapus.
+2. Kolom lirik dan impor file .txt pada alur “Buat Lagu” tetap dipertahankan karena merupakan bagian dari alur pembuatan lagu yang sudah ada.
+3. Logo aplikasi, favicon, ikon PWA, dan gambar untuk banner pemasangan diganti menggunakan gambar logo yang diberikan.
+4. Tema warna diganti ke hitam gelap dengan aksen cyan, biru, ungu, dan magenta mengikuti gambar logo.
+5. Path aset aplikasi dan manifest dibuat relatif agar mendukung alamat GitHub Pages di bawah nama repository.
+6. Ditambahkan index.html pengarah di root dan workflow .github/workflows/deploy.yml untuk deployment otomatis GitHub Pages.
+7. START-SONGNMFY.bat tetap dipertahankan. START-SONGNMFY.ps1 diperbarui pada perbaikan unggah audio: selain melayani aset lokal, launcher kini memiliki proxy lokal khusus untuk meneruskan unggah file Cover ke endpoint resmi Kie.ai melalui HTTPS. Proxy hanya mendengarkan di 127.0.0.1 dan tidak mencetak API Key ke jendela PowerShell.
+8. Ditambahkan editor audio pada menu Cover: Speed, Pitch, BPM asal, dan BPM target. Pengaturan diproses pada file sumber sebelum unggah ulang ke layanan Cover.
+9. Audio yang diubah diproses di browser dengan Web Audio, algoritma WSOLA untuk perubahan durasi/nada terpisah, dan encoder MP3 LAMEJS 1.2.1 yang dimuat secara terpisah dari CDN. Audio tanpa perubahan tidak dienkode ulang.
+10. Perbaikan unggah Cover: launcher PowerShell kini menangani jalur lokal /kie-upload/api/file-base64-upload dan meneruskan body JSON serta autentikasi Bearer ke https://kieai.redpandaai.co/api/file-base64-upload. Ini menghindari browser mengakses endpoint unggah Kie.ai langsung dari origin localhost, yang sebelumnya dapat gagal karena kebijakan koneksi/CORS.
+
+CATATAN
+Paket ini adalah frontend hasil build, bukan source project lengkap atau backend. GitHub Pages hanya meng-host file web. Penggunaan API eksternal tetap bergantung pada API Base URL, kredensial, endpoint, HTTPS, serta izin CORS dari penyedia API.
+11. Perbaikan pemrosesan audio Cover: pemuatan encoder MP3 kini mencoba tiga CDN secara berurutan dan memeriksa encoder setelah setiap pemuatan. Validasi sample rate serta data stereo ditambahkan agar kegagalan pemrosesan lebih jelas.
+
+12. Perbaikan lanjutan Audio Cover: pemutar pratinjau dibuat ulang setiap kali sumber audio hasil proses berubah agar browser membaca ulang file dan durasi yang baru. Worker sekarang mengirim durasi hasil olahan; aplikasi memeriksa durasi terhadap Speed dan BPM yang dipilih sebelum menerima file sebagai hasil yang berhasil. Nama berkas JavaScript diubah untuk memaksa browser mengambil versi terbaru.
+
+13. Pratinjau langsung Audio Cover: perubahan Speed, Pitch, BPM Asal, dan BPM Target kini memproses ulang audio sumber secara otomatis setelah pengguna berhenti mengubah kontrol. Pemutar di atas Pengaturan Audio Cover diganti dengan hasil terbaru. Tombol Terapkan & Upload Ulang menggunakan file pratinjau yang sama bila nilainya sesuai, sehingga file yang didengar adalah file yang diunggah untuk Cover. Pemrosesan pratinjau dibuat berurutan dan membatalkan hasil lama yang sudah kedaluwarsa.
+
+
+VERSI 4 — ALUR EDIT AUDIO COVER
+- Upload MP3 hanya memuat audio sumber ke pemutar kuning; belum menambah item ke Library dan belum mengunggah ke Kie.ai.
+- Speed, Pitch, dan BPM memproses pratinjau dari file sumber dan mengganti audio yang diputar di kotak kuning.
+- Tombol Terapkan memproses ulang nilai final, menyimpan audio final ke Library lokal, lalu mengunggah file yang sama ke Kie.ai untuk bahan Cover.
+- Setelah pengaturan diubah lagi, Cover dikunci sampai hasil edit terbaru diterapkan kembali.
+- Menu dan fungsi aplikasi lain tidak diubah.
+
+VERSI V5 — EDIT AUDIO OTOMATIS
+- Tombol Terapkan dihapus dari Pengaturan Audio Cover.
+- Perubahan Speed, Pitch, dan BPM diproses otomatis setelah slider/input berhenti berubah.
+- Audio pratinjau di pemutar atas diganti dengan hasil edit terbaru.
+- Hasil edit otomatis disimpan ke Library dan audio yang sama diunggah untuk bahan Cover.
+- Rentang Speed: -5% sampai +5% (1% setiap langkah).
+- Rentang Pitch: -7 sampai +7 semitone.
+- Bagian menu dan fungsi aplikasi lain tidak diubah.
+
+
+VERSI V6 — PENINGKATAN SENSITIVITAS AUDIO
+- Speed tetap memakai skala slider -5 sampai +5, dengan 5% perubahan kecepatan per tingkat (rentang efektif 75%–125%).
+- Pitch tetap memakai rentang -7 sampai +7 semitone; pemetaan Pitch tidak diubah.
+- Audio edit tetap diproses dari file sumber yang sama dan hasil terakhir dipakai untuk Library serta Cover.
+- Nama modul dan Worker DSP diperbarui agar browser tidak memakai file pemroses V5 dari cache.
+- Batas durasi hasil proses lokal dinaikkan menjadi 12 menit agar perubahan Speed yang lebih kuat dapat ditangani; batas file sumber tetap 8 menit.
+- Tidak ada perubahan pada menu, tata letak, atau fungsi lain.
+
+
+VERSI V7 — RENTANG SPEED LEBIH KUAT
+- Rentang slider Speed tetap -5x sampai +5x.
+- Setiap kenaikan atau penurunan 1 angka mengubah kecepatan 15 poin persentase dari kecepatan normal.
+- Pemetaan Speed: -5x = 25%, 0x = 100%, +5x = 175%.
+- Pitch tetap -7 sampai +7 semitone; pengaturan BPM tidak diubah.
+- Modul pemroses audio dan Worker diberi nama V4 agar browser memuat pemroses terbaru.
+- Bagian menu, tampilan selain label/rentang Speed, dan fungsi aplikasi lain tidak diubah.
+
+
+VERSI V8 — PENGATURAN TERSEMBUNYI DAN PRIORITAS AUDIO SUMBER
+- Menu Pengaturan Audio Cover kini menggunakan tombol tampilkan/sembunyikan; keadaan awalnya tersembunyi.
+- Saat proses Buat Cover, parameter yang didukung layanan dikirim dengan prioritas audio sumber: audioWeight 1.00, weirdnessConstraint 0.00, variety 0, dan styleWeight 0.35. Tujuannya mengurangi improvisasi dan mempertahankan lebih banyak karakter audio sumber.
+- Bitrate MP3 hasil pemrosesan lokal dinaikkan dari 128 kbps menjadi 192 kbps agar tidak menambah kehilangan detail secara berlebihan saat audio harus diproses ulang. File sumber tanpa perubahan tetap digunakan apa adanya.
+- Tidak menambah menu atau kontrol baru dan tidak mengubah fungsi aplikasi di luar Pengaturan Audio Cover serta parameter permintaan Cover.
+- Catatan batasan: parameter ini memberi prioritas lebih besar pada audio sumber, bukan jaminan pemetaan nada/vokal secara identik. Audio yang sangat bising, pecah, tertutup instrumen, atau tidak jelas tetap membatasi hasil model.
